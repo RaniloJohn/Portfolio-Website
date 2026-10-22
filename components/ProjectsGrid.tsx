@@ -59,6 +59,33 @@ const ProjectsGrid = () => {
                                             <span className={styles.url}>{hostOf(p.link)}</span>
                                         </div>
                                     )}
+                                    {p.cli ? (
+                                        <div className={styles.terminal} role="img" aria-label={`${p.title}: example router configuration in the in-app command line`}>
+                                            <div className={styles.termBar} aria-hidden="true">
+                                                <span className={styles.dots}><i /><i /><i /></span>
+                                                <span>R1 · console</span>
+                                            </div>
+                                            <pre className={styles.termBody} aria-hidden="true">
+                                                {p.cli.map((line, n) => {
+                                                    const m = line.match(/^(\S+[>#])(\s.*)$/);
+                                                    return (
+                                                        <span key={n} className={styles.termLine}>
+                                                            {m ? (
+                                                                <>
+                                                                    <span className={styles.prompt}>{m[1]}</span>
+                                                                    {m[2]}
+                                                                </>
+                                                            ) : (
+                                                                <span className={styles.output}>{line}</span>
+                                                            )}
+                                                            {'\n'}
+                                                        </span>
+                                                    );
+                                                })}
+                                                <span className={styles.prompt}>R1#</span> <span className={styles.cursor} />
+                                            </pre>
+                                        </div>
+                                    ) : (
                                     <div className={styles.frame}>
                                     <Image
                                         src={getImagePath(p.image)}
@@ -68,6 +95,7 @@ const ProjectsGrid = () => {
                                         sizes={i === 0 ? '(max-width: 860px) 100vw, 60vw' : '(max-width: 860px) 100vw, 40vw'}
                                     />
                                     </div>
+                                    )}
                                 </div>
                             </li>
                         );

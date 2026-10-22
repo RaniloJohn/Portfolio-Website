@@ -19,7 +19,7 @@ Archivo Variable (self-hosted via `@fontsource-variable/archivo`, width axis 62â
 - Display: `font-stretch: 110â€“118%`, weight 800, uppercase, tracking -0.03em.
 - Tape labels: `font-stretch: 72%`, weight 700, uppercase, tracking +0.06em.
 - Body: 100%, weight 400, tabular numerals everywhere.
-JetBrains Mono only for the ASCII rack art (Fig. 1), which scales to its box with container units. No other monospace.
+JetBrains Mono only for the ASCII rack art and for terminal panels (projects without screenshots, e.g. PocketRoute's CLI). No other monospace.
 
 ## Components
 - `.tape` / `.tape--white`: printed label tape. Section headings are tapes; no eyebrows, no section numbers.

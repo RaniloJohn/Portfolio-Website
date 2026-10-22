@@ -6,6 +6,8 @@ export type Project = {
     description: string;
     image: string;
     link: string;
+    /** Shown in a terminal panel instead of a screenshot. Illustrative input only. */
+    cli?: string[];
 };
 
 export type Cert = { short: string; title: string; issuer: string; date: string; image: string };
@@ -19,6 +21,26 @@ export const featuredProjects: Project[] = [
         description: "The official web portal for the Computer Engineering Students' Society (COESS) at the University of the East - Caloocan, offering a hub for student registrations, event announcements, and organization resources.",
         image: "/images/coess_live.png",
         link: "https://www.coess.live"
+    },
+    {
+        slug: "pocketroute",
+        short: "PROUTE",
+        title: "PocketRoute",
+        category: "Mobile App · Flutter",
+        description: "A free, offline network simulator for Android. Drag routers, switches and PCs onto a canvas, cable them, and configure each device through an IOS-style command line. Built clean-room on a pure-Dart simulation engine, open source under GPL-3.0.",
+        image: "",
+        link: "https://github.com/RaniloJohn/PocketRoute",
+        cli: [
+            "R1> enable",
+            "R1# configure terminal",
+            "R1(config)# interface g0/0",
+            "R1(config-if)# ip address 192.168.10.1 255.255.255.0",
+            "R1(config-if)# no shutdown",
+            "R1(config-if)# end",
+            "R1# ping 192.168.10.20",
+            "!!!!!",
+            "Success rate is 100 percent (5/5)",
+        ],
     },
     {
         slug: "worklearn",
