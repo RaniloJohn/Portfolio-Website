@@ -160,6 +160,11 @@
     object-position: left top;
 }
 
+.contain {
+    object-fit: contain;
+    object-position: center;
+}
+
 /* Terminal panel for projects without a screenshot */
 .shot:has(.terminal) {
     aspect-ratio: auto;

@@ -91,7 +91,7 @@ const ProjectsGrid = () => {
                                         src={getImagePath(p.image)}
                                         alt={`${p.title} screenshot`}
                                         fill
-                                        className={styles.image}
+                                        className={`${styles.image} ${p.fit === 'contain' ? styles.contain : ''}`}
                                         sizes={i === 0 ? '(max-width: 860px) 100vw, 60vw' : '(max-width: 860px) 100vw, 40vw'}
                                     />
                                     </div>

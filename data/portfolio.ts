@@ -8,6 +8,8 @@ export type Project = {
     link: string;
     /** Shown in a terminal panel instead of a screenshot. Illustrative input only. */
     cli?: string[];
+    /** 'contain' shows the whole image (banners, logos) instead of cropping it. */
+    fit?: 'cover' | 'contain';
 };
 
 export type Cert = { short: string; title: string; issuer: string; date: string; image: string };
@@ -21,6 +23,16 @@ export const featuredProjects: Project[] = [
         description: "The official web portal for the Computer Engineering Students' Society (COESS) at the University of the East - Caloocan, offering a hub for student registrations, event announcements, and organization resources.",
         image: "/images/coess_live.png",
         link: "https://www.coess.live"
+    },
+    {
+        slug: "claude-blue",
+        short: "CBLUE",
+        title: "Claude Blue",
+        category: "AI Security Tooling",
+        description: "A library of 180 defensive security skills for Claude across 32 categories: SOC triage, detection engineering, threat hunting, DFIR, network security and defense architecture. An umbrella skill routes each task to the right specialist and enforces fixed output templates; detections are written Sigma-first, then translated to SPL, KQL, Wazuh, Suricata and more. MIT licensed, modeled on the claude-red format by SnailSploit.",
+        image: "https://raw.githubusercontent.com/RaniloJohn/claude-blue/main/assets/claude-blue-header.png",
+        link: "https://github.com/RaniloJohn/claude-blue",
+        fit: "contain",
     },
     {
         slug: "pocketroute",

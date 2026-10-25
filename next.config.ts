@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   basePath: "/Portfolio-Website",
   images: {
     unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/RaniloJohn/**" },
+    ],
   },
 };
 
