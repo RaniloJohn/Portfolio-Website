@@ -1,4 +1,4 @@
-import { featuredProjects, labProjects, certifications } from '@/data/portfolio';
+import { featuredProjects, labProjects, certifications, disclosures } from '@/data/portfolio';
 import { getImagePath } from '@/utils/basePath';
 import styles from './PatchPanel.module.css';
 
@@ -7,6 +7,7 @@ type Port = { label: string; title: string; href?: string; external?: boolean };
 const ports: Port[] = [
     { label: 'About', title: 'About', href: '#about' },
     ...certifications.map((c) => ({ label: c.short, title: c.title, href: '#certifications' })),
+    ...disclosures.map((d) => ({ label: 'CVE', title: d.cve, href: `#${d.cve.toLowerCase()}` })),
     { label: 'Exp', title: 'Experience', href: '#experience' },
     ...featuredProjects.map((p) => ({ label: p.short, title: p.title, href: `#${p.slug}` })),
     ...labProjects.map((p) => ({ label: p.short, title: p.title, href: `#${p.slug}` })),

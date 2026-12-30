@@ -170,11 +170,48 @@ export const certifications: Cert[] = [
 ];
 
 
-/* Patch-panel port numbers, in page order: About, Certifications, Experience, Work, Labs. */
+export type Disclosure = {
+    cve: string;
+    ghsa: string;
+    title: string;
+    product: string;
+    summary: string;
+    cwe: string;
+    severity: string;
+    cvss: string;
+    vector: string;
+    fixedIn: string;
+    published: string;
+    links: { label: string; href: string }[];
+};
+
+export const disclosures: Disclosure[] = [
+    {
+        cve: "CVE-2026-161964",
+        ghsa: "GHSA-c6fm-453r-fqww",
+        title: "Stored XSS in the device SLAs list view",
+        product: "LibreNMS",
+        summary: "IP SLA tag and owner values pulled over SNMP were rendered without HTML escaping in the SLAs list view. An earlier fix escaped the single-SLA view but missed the list in the same file. Anyone able to set an SLA tag on a monitored device could run script in the browser of any LibreNMS user who opened that device's SLAs tab. Found by code review, reproduced in an isolated lab with a simulated Cisco device and a harmless HTML marker, and reported with a one-line fix.",
+        cwe: "CWE-79",
+        severity: "Medium",
+        cvss: "4.4",
+        vector: "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        fixedIn: "26.11.0",
+        published: "Dec 29, 2026",
+        links: [
+            { label: "GitHub advisory", href: "https://github.com/advisories/GHSA-c6fm-453r-fqww" },
+            { label: "NVD", href: "https://nvd.nist.gov/vuln/detail/CVE-2026-161964" },
+            { label: "Fix PR #21284", href: "https://github.com/librenms/librenms/pull/21284" },
+        ],
+    },
+];
+
+/* Patch-panel port numbers, in page order: About, Certifications, Disclosures, Experience, Work, Labs. */
 export const PORT = {
     about: 1,
     certStart: 2,
-    experience: 2 + certifications.length,
-    featuredStart: 3 + certifications.length,
-    labStart: 3 + certifications.length + featuredProjects.length,
+    disclosureStart: 2 + certifications.length,
+    experience: 2 + certifications.length + disclosures.length,
+    featuredStart: 3 + certifications.length + disclosures.length,
+    labStart: 3 + certifications.length + disclosures.length + featuredProjects.length,
 };

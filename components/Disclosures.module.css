@@ -1,0 +1,118 @@
+.section {
+    border-top: 1px solid var(--ink);
+}
+
+.list {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+}
+
+.record {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(28px, 4vw, 44px) 0;
+    border-bottom: 1px solid var(--ink);
+}
+
+.cve {
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.ghsa {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+}
+
+.title {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    letter-spacing: -0.015em;
+}
+
+.summary {
+    max-width: 64ch;
+    color: var(--ink-2);
+    line-height: 1.65;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 6px 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+}
+
+.facts dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-stretch: 75%;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.facts dd {
+    margin-top: 4px;
+    font-size: 0.92rem;
+}
+
+.vector {
+    font-family: var(--font-diagram);
+    font-size: 0.78rem !important;
+    overflow-wrap: anywhere;
+}
+
+.links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--ink);
+    transition: gap 200ms var(--ease);
+}
+
+.link:hover {
+    gap: 8px;
+}
+
+@media (max-width: 860px) {
+    .record {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+}

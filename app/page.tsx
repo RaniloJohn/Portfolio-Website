@@ -5,6 +5,7 @@ import ProfessionalSummary from '@/components/ProfessionalSummary';
 import ResumeSection from '@/components/ResumeSection';
 import ProjectsGrid from '@/components/ProjectsGrid';
 import Certifications from '@/components/Certifications';
+import Disclosures from '@/components/Disclosures';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <ProfessionalSummary />
         <Certifications />
+        <Disclosures />
         <ResumeSection />
         <ProjectsGrid />
       </main>

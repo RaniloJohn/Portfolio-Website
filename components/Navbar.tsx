@@ -6,6 +6,7 @@ import styles from './Navbar.module.css';
 const links = [
     { id: 'about', label: 'About' },
     { id: 'certifications', label: 'Certifications' },
+    { id: 'disclosures', label: 'CVE' },
     { id: 'experience', label: 'Experience' },
     { id: 'work', label: 'Work' },
 ];
